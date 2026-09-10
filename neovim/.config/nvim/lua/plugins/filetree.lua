@@ -1,31 +1,37 @@
 return {
-  "preservim/nerdtree",
+  "nvim-neo-tree/neo-tree.nvim",
+  branch = "v3.x",
   lazy = false,
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    "nvim-tree/nvim-web-devicons",
+    "MunifTanjim/nui.nvim",
+  },
+  keys = {
+    { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle file explorer" },
+  },
   config = function()
-    -- Open NERDTree when no file is specified; quit when it's the last window
-    local augroup = vim.api.nvim_create_augroup("nerdtree_auto", { clear = true })
+    require("neo-tree").setup({
+      close_if_last_window = true,
+      filesystem = {
+        follow_current_file = { enabled = true },
+      },
+    })
 
+    -- Open neo-tree when no file is specified (mirrors the vimrc's old
+    -- NERDTree auto-open behavior), but not when nvim is reading stdin.
+    local augroup = vim.api.nvim_create_augroup("neotree_auto", { clear = true })
     vim.api.nvim_create_autocmd("StdinReadPre", {
       group = augroup,
       callback = function()
         vim.g.std_in = 1
       end,
     })
-
     vim.api.nvim_create_autocmd("VimEnter", {
       group = augroup,
       callback = function()
         if vim.fn.argc() == 0 and vim.g.std_in == nil then
-          vim.cmd("NERDTree")
-        end
-      end,
-    })
-
-    vim.api.nvim_create_autocmd("BufEnter", {
-      group = augroup,
-      callback = function()
-        if vim.fn.winnr("$") == 1 and vim.bo.filetype == "nerdtree" then
-          vim.cmd("quit")
+          vim.cmd("Neotree show")
         end
       end,
     })
