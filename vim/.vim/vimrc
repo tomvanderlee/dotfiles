@@ -45,12 +45,7 @@ if has('python') || has('python3')
     Plug 'ycm-core/YouCompleteMe', {'do': g:ycm_install_command}
 endif
 
-if has('nvim')
-    Plug 'nvim-lua/plenary.nvim'
-    Plug 'greggh/claude-code.nvim'
-else
-    Plug 'rishi-opensource/vim-claude-code'
-endif
+Plug 'rishi-opensource/vim-claude-code'
 
 call plug#end()
 
@@ -162,20 +157,10 @@ function! AppendModeline()
 endfunction
 nnoremap <silent> <Leader>ml :call AppendModeline()<CR>
 
-" NeoVIM specifics
-if has('nvim')
-    nnoremap <BS> <C-W>h
-    " tnoremap <Esc> <C-\><C-n>
-    augroup nvim_term
-        autocmd!
-        autocmd TermOpen * setlocal nolist
-    augroup END
-    lua require('claude-code').setup({ window = { position = 'vertical botright' } })
-else
-    let g:claude_code_map_toggle = '<C-,>'
-    let g:claude_code_position   = 'right'
-    let g:claude_code_split_ratio = 0.3
-endif
+" vim-claude-code settings
+let g:claude_code_map_toggle = '<C-,>'
+let g:claude_code_position   = 'right'
+let g:claude_code_split_ratio = 0.3
 
 """ PLUGIN SPECIFIC SETTINGS
 if exists("g:plug_home")
