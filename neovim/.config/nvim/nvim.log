@@ -1,0 +1,6 @@
+WRN 2026-09-14T16:30:21.846 ?.4836     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/StQYRj/nvim.4836.0
+WRN 2026-09-14T16:30:26.261 ?.4845     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/K4I50n/nvim.4845.0
+WRN 2026-09-14T16:31:13.471 ?.4921     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/OkXebD/nvim.4921.0
+WRN 2026-09-14T16:33:09.911 ?.5030     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/e73IV2/nvim.5030.0
+WRN 2026-09-15T10:45:56.983 ?.34498    server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/R2azoM/nvim.34498.0
+WRN 2026-09-15T11:05:45.401 c/nvim.35169.0 server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/8xMtRC/nvim.38701.0

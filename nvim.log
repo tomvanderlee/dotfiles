@@ -1,0 +1,4 @@
+WRN 2026-09-15T10:52:53.198 c/nvim.35169.0 server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/70FEV5/nvim.35600.0
+ERR 2026-09-15T10:52:53.200 c/nvim.35169.0 pty_proc_spawn:190: forkpty failed: Operation not permitted
+WRN 2026-09-15T10:53:00.647 c/nvim.35169.0 server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.tom/NuetHc/nvim.35627.0
+ERR 2026-09-15T10:53:00.650 c/nvim.35169.0 pty_proc_spawn:190: forkpty failed: Operation not permitted

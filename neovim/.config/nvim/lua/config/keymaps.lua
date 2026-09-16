@@ -14,6 +14,18 @@ map("t", "<C-k>", [[<C-\><C-n><C-w>k]])
 map("t", "<C-h>", [[<C-\><C-n><C-w>h]])
 map("t", "<C-l>", [[<C-\><C-n><C-w>l]])
 
+-- Copy to clipboard
+map("v", "<leader>y", '"+y')
+map("n", "<leader>Y", '"+yg_')
+map("n", "<leader>y", '"+y')
+map("n", "<leader>yy", '"+yy')
+
+-- Paste from clipboard
+map("n", "<leader>p", '"+p')
+map("n", "<leader>P", '"+P')
+map("v", "<leader>p", '"+p')
+map("v", "<leader>P", '"+P')
+
 -- Never use the arrow keys
 for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
   map({ "n", "i" }, key, "<Nop>")

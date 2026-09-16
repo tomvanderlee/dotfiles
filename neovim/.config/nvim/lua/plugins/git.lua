@@ -1,4 +1,7 @@
 return {
   "tpope/vim-fugitive",
-  "mhinz/vim-signify",
+  {
+    "lewis6991/gitsigns.nvim",
+    opts = {},
+  },
 }

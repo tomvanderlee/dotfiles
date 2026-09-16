@@ -104,10 +104,12 @@ fi
 # Set the default editor
 if exists nvim; then
     export EDITOR="nvim"
+    alias vim=nvim
 elif exists vim; then
     export EDITOR="vim"
 elif exists vi; then
     export EDITOR="vi"
+    alias vim=nvim
 fi
 
 # vim() {

@@ -34,3 +34,9 @@ opt.hlsearch = true
 opt.incsearch = true
 opt.ignorecase = true
 opt.smartcase = true
+
+-- Project-local config (.nvim.lua) is handled by a custom autocmd in
+-- autocmds.lua instead of the core 'exrc' option: 'exrc' only checks the
+-- literal cwd at startup, once, so it misses a project's .nvim.lua whenever
+-- Neovim didn't start with cwd exactly there. Leave 'exrc' off to avoid
+-- double-sourcing the same file via both mechanisms.
