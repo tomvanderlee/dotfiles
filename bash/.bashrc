@@ -210,7 +210,7 @@ elif exists screenfetch; then
 fi
 
 if exists brew; then
-    BASH_COMPLETION="$(brew --prefix)/etc/bash_completion"
+    BASH_COMPLETION="$(brew --prefix)/etc/profile.d/bash_completion.sh"
     if [ -f "${BASH_COMPLETION}" ]; then
         source "${BASH_COMPLETION}"
     fi
