@@ -1,1 +1,29 @@
 keybind = ctrl+,=unbind
+window-decoration = false
+
+# Colors matching the neovim janah colorscheme (mhinz/vim-janah)
+background = #262626
+foreground = #dadada
+cursor-color = #ff00af
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+selection-background = #005f87
+selection-foreground = #c0c0c0
+
+palette = 0=#262626
+palette = 1=#df5f5f
+palette = 2=#afdf87
+palette = 3=#ffdfaf
+palette = 4=#87afdf
+palette = 5=#df005f
+palette = 6=#87dfdf
+palette = 7=#dadada
+palette = 8=#585858
+palette = 9=#ff5f5f
+palette = 10=#87ff5f
+palette = 11=#ffff5f
+palette = 12=#5fdfff
+palette = 13=#ff00af
+palette = 14=#87dfaf
+palette = 15=#eeeeee
