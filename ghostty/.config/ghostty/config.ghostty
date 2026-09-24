@@ -1,6 +1,7 @@
 keybind = ctrl+,=unbind
 window-decoration = true
 working-directory = home
+window-inherit-working-directory = false
 font-size = 11
 font-family = "JetBrainsMono NL Nerd Font Mono"
 
