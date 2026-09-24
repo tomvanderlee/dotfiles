@@ -4,7 +4,7 @@ return {
   opts = {
     refresh = { statusline = 1000 },
     sections = {
-      lualine_a = { "mode", { function() return os.date("%H:%M") end } },
+      lualine_z = { "location", { function() return os.date("%H:%M") end } },
     },
   },
 }

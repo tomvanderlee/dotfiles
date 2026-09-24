@@ -1,30 +1,31 @@
 keybind = ctrl+,=unbind
 window-decoration = true
 font-size = 11
+font-family = "JetBrainsMono NL Nerd Font Mono"
 
-# Colors matching the neovim janah colorscheme (mhinz/vim-janah)
-background = #262626
-foreground = #dadada
-cursor-color = #ff00af
+# Colors matching the neovim monokai-pro colorscheme (loctvl842/monokai-pro.nvim, "pro" filter)
+background = #19181a
+foreground = #fcfcfa
+cursor-color = #c1c0c0
 cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor
-selection-background = #005f87
-selection-foreground = #c0c0c0
+selection-background = #403e41
+selection-foreground = #fcfcfa
 
-palette = 0=#262626
-palette = 1=#df5f5f
-palette = 2=#afdf87
-palette = 3=#ffdfaf
-palette = 4=#87afdf
-palette = 5=#df005f
-palette = 6=#87dfdf
-palette = 7=#dadada
-palette = 8=#585858
-palette = 9=#ff5f5f
-palette = 10=#87ff5f
-palette = 11=#ffff5f
-palette = 12=#5fdfff
-palette = 13=#ff00af
-palette = 14=#87dfaf
-palette = 15=#eeeeee
+palette = 0=#19181a
+palette = 1=#ff6188
+palette = 2=#a9dc76
+palette = 3=#ffd866
+palette = 4=#fc9867
+palette = 5=#ab9df2
+palette = 6=#78dce8
+palette = 7=#fcfcfa
+palette = 8=#727072
+palette = 9=#ff6188
+palette = 10=#a9dc76
+palette = 11=#ffd866
+palette = 12=#fc9867
+palette = 13=#ab9df2
+palette = 14=#78dce8
+palette = 15=#fcfcfa

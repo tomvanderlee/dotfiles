@@ -35,7 +35,7 @@ such tables) and it's included on next launch.
 
 | File | Plugin(s) | Purpose |
 |---|---|---|
-| `colorscheme.lua` | vim-janah | Color scheme, falls back to `desert` if it fails to load |
+| `colorscheme.lua` | monokai-pro.nvim | Color scheme, falls back to `desert` if it fails to load |
 | `statusline.lua` | lualine.nvim | Status line |
 | `filetree.lua` | neo-tree.nvim | File explorer sidebar with git-status colors (`<leader>e` to toggle) |
 | `fuzzyfinder.lua` | telescope.nvim, telescope-ui-select.nvim | Fuzzy file finder (`<C-p>`), live grep (`<leader>fg`), buffers (`<leader>fb`); also overrides `vim.ui.select` globally so overseer's/dap's pickers are Telescope windows |

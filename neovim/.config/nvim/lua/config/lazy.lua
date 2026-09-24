@@ -12,6 +12,6 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins", {
-  install = { colorscheme = { "janah", "desert" } },
+  install = { colorscheme = { "monokai-pro", "desert" } },
   checker = { enabled = false },
 })
