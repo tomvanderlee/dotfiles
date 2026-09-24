@@ -1,5 +1,6 @@
 keybind = ctrl+,=unbind
 window-decoration = false
+font-size = 11
 
 # Colors matching the neovim janah colorscheme (mhinz/vim-janah)
 background = #262626
