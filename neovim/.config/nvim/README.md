@@ -58,7 +58,7 @@ such tables) and it's included on next launch.
 
 Managed by Mason, auto-installed via `lua/plugins/lsp.lua`'s
 `ensure_installed`: `pyright`, `lua_ls`, `bashls`, `terraformls`, `yamlls`,
-`ts_ls`, `cssls`, `html`. `clangd` is enabled separately (not
+`ts_ls`, `cssls`, `html`, `helm_ls`. `clangd` is enabled separately (not
 Mason-installed) since it already ships with Xcode Command Line Tools.
 
 Refactoring/navigation (rename, code actions, references, go-to-definition,

@@ -15,11 +15,26 @@ return {
       "ts_ls",
       "cssls",
       "html",
+      "helm_ls",
     },
     -- default true: auto-calls vim.lsp.enable() for every Mason-installed
     -- server as it finishes installing.
   },
   config = function(_, opts)
+    -- helm_ls's default config only attaches to filetype "helm" /
+    -- "yaml.helm-values" (not plain "yaml"), so without this,
+    -- templates/*.yaml only gets yamlls — which flags Helm's Go template
+    -- syntax ({{ .Values.x }}) as invalid YAML. values.yaml gets the
+    -- composite filetype instead, which both yamlls and helm_ls match, so
+    -- it keeps YAML validation *and* gets helm_ls's values-schema support.
+    vim.filetype.add({
+      pattern = {
+        [".*/templates/.*%.ya?ml"] = "helm",
+        [".*/templates/.*%.tpl"] = "helm",
+        [".*/values.*%.ya?ml"] = "yaml.helm-values",
+      },
+    })
+
     -- Merge blink.cmp's LSP capabilities into every server's default config
     -- (Mason-managed or not) before any server gets enabled.
     vim.lsp.config("*", {
