@@ -94,6 +94,53 @@ return {
       end,
     })
 
+    -- pyright doesn't watch .venv/.../site-packages (dot-dirs are excluded),
+    -- so after `uv add` an import stays "unresolved" until the server
+    -- restarts. uv.lock changes whenever dependencies do, so restart pyright
+    -- when its mtime differs from the last one seen for that project root.
+    -- The first check per root only records the mtime.
+    local dep_mtimes = {}
+    local function dep_file_mtime(root)
+      for _, name in ipairs({ "uv.lock", "pyproject.toml" }) do
+        local stat = vim.uv.fs_stat(root .. "/" .. name)
+        if stat then
+          return stat.mtime.sec * 1e9 + stat.mtime.nsec
+        end
+      end
+    end
+
+    local function restart_pyright_on_dep_change()
+      for _, client in ipairs(vim.lsp.get_clients({ name = "pyright" })) do
+        local root = client.root_dir
+        local mtime = root and dep_file_mtime(root)
+        if mtime then
+          local seen = dep_mtimes[root]
+          dep_mtimes[root] = mtime
+          if seen and seen ~= mtime then
+            vim.cmd("lsp restart pyright")
+            return
+          end
+        end
+      end
+    end
+
+    vim.api.nvim_create_autocmd({ "FocusGained", "ShellCmdPost", "TermLeave" }, {
+      group = vim.api.nvim_create_augroup("pyright_dep_restart", { clear = true }),
+      callback = restart_pyright_on_dep_change,
+    })
+    -- Record the baseline as soon as pyright attaches.
+    vim.api.nvim_create_autocmd("LspAttach", {
+      group = "pyright_dep_restart",
+      callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client.name == "pyright" and client.root_dir then
+          dep_mtimes[client.root_dir] = dep_mtimes[client.root_dir] or dep_file_mtime(client.root_dir)
+        end
+      end,
+    })
+
+    vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart pyright<cr>", { desc = "Restart pyright" })
+
     require("mason-lspconfig").setup(opts)
 
     -- clangd ships with Xcode Command Line Tools already, so it's not

@@ -12,6 +12,9 @@ return {
       { "<leader>r", group = "Run", icon = "▶" },
       { "<leader>f", group = "Find" },
       { "<leader>e", group = "Explorer" },
+      { "<leader>h", group = "HTTP" },
+      { "<leader>c", group = "Coverage" },
+      { "<leader>l", group = "LSP" },
     },
   },
 }

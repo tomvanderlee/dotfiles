@@ -84,3 +84,13 @@ vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
 -- Note: the vimrc's "reload vimrc on save" autocmd has no clean Lua
 -- equivalent (module caching means `require()`-based configs aren't simply
 -- re-sourceable) and is deliberately not ported.
+
+-- Show the diagnostic under the cursor in a float once the cursor rests on
+-- it (CursorHold, after `updatetime` ms), instead of needing <C-w>d. The
+-- float closes itself on the next cursor move; focus = false keeps the
+-- cursor in the buffer.
+vim.api.nvim_create_autocmd("CursorHold", {
+  callback = function()
+    vim.diagnostic.open_float(nil, { scope = "cursor", focus = false })
+  end,
+})

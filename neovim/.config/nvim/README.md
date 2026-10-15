@@ -43,6 +43,7 @@ such tables) and it's included on next launch.
 | `git.lua` | vim-fugitive, gitsigns.nvim | `:Git` commands, git-diff gutter signs |
 | `ale.lua` | ALE | Linters/fixers only — `g:ale_disable_lsp = 1` so it doesn't fight the LSP client's diagnostics/hover/go-to-def |
 | `claude-code.lua` | claude-code.nvim (+ plenary.nvim) | `:ClaudeCode` and friends |
+| `brygga.lua` | brygga.nvim | Claude Code IDE bridge (`/ide`): selection, diagnostics, open files, diff edits; `:Brygga status/send` |
 | `toggleterm.lua` | toggleterm.nvim | Scratch terminal toggle — `<C-.>`, vertical split on the right matching claude-code.nvim's placement/ratio |
 | `treesitter.lua` | nvim-treesitter (`main` branch) | Parser installs + syntax highlighting |
 | `autopairs.lua` | nvim-autopairs, nvim-ts-autotag | Auto-close brackets/quotes/HTML+JSX tags |
@@ -51,6 +52,8 @@ such tables) and it's included on next launch.
 | `dap.lua` | nvim-dap, nvim-dap-ui, nvim-dap-virtual-text, mason-nvim-dap.nvim | Debugger core + UI, installs debug adapters via Mason (`<leader>d*`) |
 | `dap-python.lua` | nvim-dap-python | Python launch configs, wired to Mason's debugpy install |
 | `overseer.lua` | overseer.nvim | Save/run/rerun arbitrary run configurations for any language (`<leader>r*`) |
+| `http-client.lua` | nvim-http-client | Run requests from `.http` files (needs `curl`); `<leader>h*` keymaps, `:HttpRun` |
+| `coverage.lua` | nvim-coverage | Coverage signs + summary popup (`<leader>c*`); reads existing reports, e.g. `coverage json` for Python |
 | `which-key.lua` | which-key.nvim | Keymap discoverability popup; labels the `<leader>d`/`<leader>r`/etc. groups |
 | `indent-detect.lua` | guess-indent.nvim | Detects each buffer's real indentation and matches shiftwidth/tabstop to it |
 
@@ -160,6 +163,13 @@ require("config.project_run").node({
   name = "Run app",
   program = vim.fn.getcwd() .. "/index.js", -- or npmScript = "dev" for `npm run dev`
   args = { "--flag" }, -- optional, shared by both run and debug
+})
+
+-- any installed program (overseer run task only, no debug config)
+require("config.project_run").command({
+  name = "ttun",
+  cmd = "ttun",
+  args = { "-p", "8080" }, -- optional; cwd and env are optional too
 })
 ```
 

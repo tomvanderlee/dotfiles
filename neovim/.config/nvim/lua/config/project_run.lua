@@ -40,6 +40,16 @@
 --     npmScript = "dev",
 --   })
 
+-- Example .nvim.lua (any installed program, e.g. ttun - overseer task only,
+-- no debug config):
+--   require("config.project_run").command({
+--     name = "ttun",
+--     cmd = "ttun",             -- program name/path, or a full { "prog", "arg" } list
+--     args = { "-p", "8080" },  -- optional
+--     cwd = vim.fn.getcwd(),    -- optional
+--     env = { FOO = "bar" },    -- optional
+--   })
+
 local M = {}
 
 local function venv_dir()
@@ -152,6 +162,26 @@ function M.node(opts)
     dap.configurations[filetype] = dap.configurations[filetype] or {}
     table.insert(dap.configurations[filetype], config())
   end
+end
+
+-- Run an arbitrary installed program as an overseer task. There's no
+-- generic debugger for an unknown binary, so no dap config is registered.
+function M.command(opts)
+  assert(opts.name, "project_run.command: opts.name is required")
+  assert(opts.cmd, "project_run.command: opts.cmd is required")
+
+  require("overseer").register_template({
+    name = opts.name,
+    builder = function()
+      return {
+        cmd = opts.cmd,
+        args = opts.args,
+        name = opts.name,
+        cwd = opts.cwd,
+        env = opts.env,
+      }
+    end,
+  })
 end
 
 return M
