@@ -22,6 +22,12 @@ return {
       "markdown",
       "markdown_inline",
       "helm",
+      "go",
+      "gomod",
+      "gosum",
+      "gowork",
+      "rust",
+      "toml",
     }
 
     -- The `main` branch shells out to the `tree-sitter` CLI to build every

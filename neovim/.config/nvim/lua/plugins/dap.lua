@@ -130,7 +130,7 @@ return {
       -- silently skips anything it doesn't recognize, no error/log. Passing
       -- "debugpy" here (the package name) matched nothing, so it never
       -- triggered an install at all.
-      ensure_installed = { "python", "js" },
+      ensure_installed = { "python", "js", "delve", "codelldb" },
       automatic_installation = true,
       handlers = {},
     })
@@ -139,6 +139,11 @@ return {
     -- own handler since "js" has no default adapter mapping there (only the
     -- deprecated node2 does), see lua/config/dap_node.lua for why.
     require("config.dap_node").setup()
+
+    -- Go (delve) and Rust (codelldb) adapters + default configs, see
+    -- lua/config/dap_go.lua and lua/config/dap_rust.lua.
+    require("config.dap_go").setup()
+    require("config.dap_rust").setup()
 
     local dap, dapui = require("dap"), require("dapui")
 

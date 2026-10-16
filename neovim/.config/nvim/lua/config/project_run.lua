@@ -164,6 +164,76 @@ function M.node(opts)
   end
 end
 
+-- Go: `go run <package>` as an overseer task plus a delve launch config.
+-- opts.package is a package path or directory (default "."); opts.args are
+-- passed to the program.
+function M.go(opts)
+  assert(opts.name, "project_run.go: opts.name is required")
+
+  local package = opts.package or "."
+
+  require("overseer").register_template({
+    name = opts.name,
+    builder = function()
+      return {
+        cmd = { "go", "run", package },
+        args = opts.args,
+        name = opts.name,
+      }
+    end,
+  })
+
+  local dap = require("dap")
+  dap.configurations.go = dap.configurations.go or {}
+  table.insert(dap.configurations.go, {
+    type = "delve",
+    request = "launch",
+    name = opts.name,
+    program = package,
+    args = opts.args,
+  })
+end
+
+-- Rust: `cargo run` as an overseer task. The debug config launches the built
+-- binary (opts.program, default target/debug/<opts.bin>) under codelldb, so
+-- it needs `cargo build` first; opts.bin selects `--bin <name>` for the run.
+function M.rust(opts)
+  assert(opts.name, "project_run.rust: opts.name is required")
+
+  local cmd = { "cargo", "run" }
+  if opts.bin then
+    vim.list_extend(cmd, { "--bin", opts.bin })
+  end
+  if opts.args then
+    cmd[#cmd + 1] = "--"
+  end
+
+  require("overseer").register_template({
+    name = opts.name,
+    builder = function()
+      return {
+        cmd = cmd,
+        args = opts.args,
+        name = opts.name,
+      }
+    end,
+  })
+
+  local program = opts.program or (opts.bin and (vim.fn.getcwd() .. "/target/debug/" .. opts.bin))
+  if program then
+    local dap = require("dap")
+    dap.configurations.rust = dap.configurations.rust or {}
+    table.insert(dap.configurations.rust, {
+      type = "codelldb",
+      request = "launch",
+      name = opts.name,
+      program = program,
+      args = opts.args,
+      cwd = vim.fn.getcwd(),
+    })
+  end
+end
+
 -- Run an arbitrary installed program as an overseer task. There's no
 -- generic debugger for an unknown binary, so no dap config is registered.
 function M.command(opts)

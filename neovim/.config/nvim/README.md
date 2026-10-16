@@ -11,12 +11,15 @@ first launch — no submodule needed.
 init.lua              Entry point: sets <leader>, then loads config/* in order
 ftplugin/
   python.lua           Per-filetype settings for *.py (tabstop/shiftwidth/etc.)
+  go.lua               Per-filetype settings for *.go (real tabs, as gofmt wants)
 lua/config/            Everything that isn't a plugin declaration
   options.lua           vim.opt settings (search, undo, whitespace display, ...)
   keymaps.lua           Global keymaps not owned by a specific plugin
   autocmds.lua          Global autocmds not owned by a specific plugin
   project_run.lua       Helper for project-local run/debug configs (see below)
   dap_node.lua           Node/js-debug-adapter wiring for nvim-dap (see below)
+  dap_go.lua             Go/delve wiring for nvim-dap
+  dap_rust.lua           Rust/codelldb wiring for nvim-dap
   lazy.lua              Bootstraps lazy.nvim and points it at lua/plugins/
 lua/plugins/            One file per plugin (or small plugin group), each
                         returning a lazy.nvim plugin spec (or list of specs)
@@ -61,7 +64,7 @@ such tables) and it's included on next launch.
 
 Managed by Mason, auto-installed via `lua/plugins/lsp.lua`'s
 `ensure_installed`: `pyright`, `lua_ls`, `bashls`, `terraformls`, `yamlls`,
-`ts_ls`, `cssls`, `html`, `helm_ls`. `clangd` is enabled separately (not
+`ts_ls`, `cssls`, `html`, `helm_ls`, `gopls`, `rust_analyzer`. `clangd` is enabled separately (not
 Mason-installed) since it already ships with Xcode Command Line Tools.
 
 Refactoring/navigation (rename, code actions, references, go-to-definition,
@@ -71,8 +74,8 @@ extra plugin or keymap needed for these.
 
 ## Debugging
 
-Python and Node.js (JavaScript/TypeScript), via `nvim-dap` + `nvim-dap-ui`.
-The `debugpy` and `js-debug-adapter` adapters are installed and kept up to
+Python, Node.js (JavaScript/TypeScript), Go and Rust, via `nvim-dap` + `nvim-dap-ui`.
+The `debugpy`, `js-debug-adapter`, `delve` and `codelldb` adapters are installed and kept up to
 date by Mason (via `mason-nvim-dap.nvim`, the DAP equivalent of
 `mason-lspconfig.nvim`), so `:Mason` shows them alongside the language
 servers. Keymaps live under `<leader>d` — `<leader>db` to set a breakpoint,
@@ -93,9 +96,11 @@ registers the `pwa-node` adapter + default `javascript`/`typescript`/
 `javascriptreact`/`typescriptreact` configs itself. It's called eagerly from
 `dap.lua`'s own `config()` rather than being its own `lua/plugins/*` entry,
 since it isn't an installable plugin — same reasoning as
-`lua/config/project_run.lua`.
+`lua/config/project_run.lua`. Go (`dap_go.lua`, delve) and Rust
+(`dap_rust.lua`, codelldb) follow the same pattern; both call the adapter
+binary by name, since Mason puts its bin dir on PATH.
 
-Adding another language later (e.g. C/C++ via `codelldb`) means adding its
+Adding another language later means adding its
 adapter to `dap.lua`'s `ensure_installed`, and either writing its own
 `dap-<language>.lua` plugin file (if a wrapper plugin exists, following the
 `dap-python.lua` pattern) or a `lua/config/dap_<language>.lua` module called
@@ -163,6 +168,18 @@ require("config.project_run").node({
   name = "Run app",
   program = vim.fn.getcwd() .. "/index.js", -- or npmScript = "dev" for `npm run dev`
   args = { "--flag" }, -- optional, shared by both run and debug
+})
+
+require("config.project_run").go({
+  name = "Run app",
+  package = "./cmd/app", -- optional, defaults to "."
+  args = { "--flag" },   -- optional
+})
+
+require("config.project_run").rust({
+  name = "Run app",
+  bin = "app",           -- optional, `cargo run --bin app`; also enables the debug config
+  args = { "--flag" },   -- optional
 })
 
 -- any installed program (overseer run task only, no debug config)
