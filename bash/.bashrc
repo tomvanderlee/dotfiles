@@ -126,8 +126,7 @@ fi
 
 # Programming language specifics
 if exists go; then
-    export GOPATH="$HOME/programming/go"
-    export PATH="$PATH:$GOPATH/bin"
+    export PATH="$PATH:$(go env GOPATH)/bin"
 fi
 
 if exists gem; then
