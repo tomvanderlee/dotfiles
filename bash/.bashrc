@@ -294,5 +294,15 @@ if exists uv; then
     eval "$(uv generate-shell-completion bash)"
 fi
 
+va() {
+    # source .venv/bin/activate if exists
+    if [ -f ".venv/bin/activate" ]; then
+        source .venv/bin/activate
+    else
+        echo "No .venv/bin/activate in $(pwd)" >&2
+        return 1
+    fi
+}
+
 
 # vim: set ts=4 sw=4 tw=0 et :
