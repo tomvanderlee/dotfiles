@@ -36,8 +36,41 @@ return {
     vim.api.nvim_create_autocmd("VimEnter", {
       group = augroup,
       callback = function()
+        -- After :restart the session file recreates the neo-tree window itself
+        -- (as an empty stub); opening it here first makes that fail with E95
+        -- and aborts the rest of the restore. SessionLoadPost below handles it.
+        if vim.v.startreason == "restart" then
+          return
+        end
         if vim.fn.argc() == 0 and vim.g.std_in == nil then
           vim.cmd("Neotree show")
+        end
+      end,
+    })
+    -- Replace the stub neo-tree windows a restored session leaves behind with
+    -- a real tree.
+    vim.api.nvim_create_autocmd("SessionLoadPost", {
+      group = augroup,
+      callback = function()
+        local had_tree = false
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+          local buf = vim.api.nvim_win_get_buf(win)
+          if vim.api.nvim_buf_get_name(buf):match("neo%-tree filesystem") then
+            had_tree = true
+            if #vim.api.nvim_list_wins() > 1 then
+              vim.api.nvim_win_close(win, true)
+            end
+            pcall(vim.api.nvim_buf_delete, buf, { force = true })
+          end
+        end
+        if had_tree then
+          vim.schedule(function()
+            local cur = vim.api.nvim_get_current_win()
+            vim.cmd("Neotree show")
+            if vim.api.nvim_win_is_valid(cur) then
+              vim.api.nvim_set_current_win(cur)
+            end
+          end)
         end
       end,
     })
