@@ -18,6 +18,7 @@ return {
       "helm_ls",
       "gopls",
       "rust_analyzer",
+      "bicep",
     },
     -- default true: auto-calls vim.lsp.enable() for every Mason-installed
     -- server as it finishes installing.

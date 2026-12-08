@@ -28,6 +28,7 @@ return {
       "gowork",
       "rust",
       "toml",
+      "bicep",
     }
 
     -- The `main` branch shells out to the `tree-sitter` CLI to build every
