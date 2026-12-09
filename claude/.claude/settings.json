@@ -1,0 +1,9 @@
+{
+  "model": "sonnet",
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "theme": "dark",
+  "agentPushNotifEnabled": true,
+  "remoteControlAtStartup": true
+}

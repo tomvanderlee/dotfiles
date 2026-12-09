@@ -1,0 +1,11 @@
+# Ignore everything under the package, then allow specific config.
+.claude/*
+!.claude/CLAUDE.md
+!.claude/settings.json
+!.claude/keybindings.json
+!.claude/commands/
+!.claude/agents/
+!.claude/hooks/
+!.claude/skills/
+.claude/skills/synced/
+.claude/skills/.trash/
