@@ -7,7 +7,7 @@ return {
   },
   opts = {
     ensure_installed = {
-      "pyright",
+      "basedpyright",
       "lua_ls",
       "bashls",
       "terraformls",
@@ -97,9 +97,10 @@ return {
       end,
     })
 
-    -- pyright doesn't watch .venv/.../site-packages (dot-dirs are excluded),
+    -- basedpyright (not plain pyright, which has no "add import" code action)
+    -- doesn't watch .venv/.../site-packages (dot-dirs are excluded),
     -- so after `uv add` an import stays "unresolved" until the server
-    -- restarts. uv.lock changes whenever dependencies do, so restart pyright
+    -- restarts. uv.lock changes whenever dependencies do, so restart it
     -- when its mtime differs from the last one seen for that project root.
     -- The first check per root only records the mtime.
     local dep_mtimes = {}
@@ -113,14 +114,14 @@ return {
     end
 
     local function restart_pyright_on_dep_change()
-      for _, client in ipairs(vim.lsp.get_clients({ name = "pyright" })) do
+      for _, client in ipairs(vim.lsp.get_clients({ name = "basedpyright" })) do
         local root = client.root_dir
         local mtime = root and dep_file_mtime(root)
         if mtime then
           local seen = dep_mtimes[root]
           dep_mtimes[root] = mtime
           if seen and seen ~= mtime then
-            vim.cmd("lsp restart pyright")
+            vim.cmd("lsp restart basedpyright")
             return
           end
         end
@@ -131,18 +132,18 @@ return {
       group = vim.api.nvim_create_augroup("pyright_dep_restart", { clear = true }),
       callback = restart_pyright_on_dep_change,
     })
-    -- Record the baseline as soon as pyright attaches.
+    -- Record the baseline as soon as basedpyright attaches.
     vim.api.nvim_create_autocmd("LspAttach", {
       group = "pyright_dep_restart",
       callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
-        if client and client.name == "pyright" and client.root_dir then
+        if client and client.name == "basedpyright" and client.root_dir then
           dep_mtimes[client.root_dir] = dep_mtimes[client.root_dir] or dep_file_mtime(client.root_dir)
         end
       end,
     })
 
-    vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart pyright<cr>", { desc = "Restart pyright" })
+    vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart basedpyright<cr>", { desc = "Restart basedpyright" })
 
     require("mason-lspconfig").setup(opts)
 

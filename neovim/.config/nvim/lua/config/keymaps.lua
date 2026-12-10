@@ -14,6 +14,9 @@ map("t", "<C-k>", [[<C-\><C-n><C-w>k]])
 map("t", "<C-h>", [[<C-\><C-n><C-w>h]])
 map("t", "<C-l>", [[<C-\><C-n><C-w>l]])
 
+-- PyCharm's Alt/Option+Enter. Built-in `gra` does the same.
+map({ "n", "v" }, "<A-CR>", vim.lsp.buf.code_action, { desc = "Code action" })
+
 -- Copy to clipboard
 map("v", "<leader>y", '"+y')
 map("n", "<leader>Y", '"+yg_')
