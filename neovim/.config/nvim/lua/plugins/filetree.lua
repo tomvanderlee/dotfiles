@@ -13,6 +13,15 @@ return {
   config = function()
     require("neo-tree").setup({
       close_if_last_window = true,
+      -- Overrides the default list (which this extends), so keep its entries.
+      open_files_do_not_replace_types = {
+        "terminal",
+        "Trouble",
+        "qf",
+        "edgy",
+        "OverseerList",
+        "OverseerOutput",
+      },
       filesystem = {
         follow_current_file = { enabled = true },
         use_libuv_file_watcher = true,
